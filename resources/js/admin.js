@@ -167,17 +167,20 @@ import { initAnalytics } from './analytics.js';
         closeRowMenus();
     }
 
-    /* ---------- Row action (kebab) menus ---------- */
+    /* ---------- Row action (kebab) menus ----------
+       The panels are lifted to <body> and positioned with fixed coordinates,
+       so no transformed / clipped ancestor (e.g. the animated .content wrapper
+       or the .tw scroll container) can offset them. */
     function closeRowMenus() {
         document.querySelectorAll('.rdrop:not([hidden])').forEach(function (menu) {
             menu.hidden = true;
             menu.style.left = '';
             menu.style.top = '';
-            var dd = menu.closest('.dd');
-            if (dd) {
-                dd.classList.remove('open');
-                var t = dd.querySelector('[data-act="rowmenu"]');
-                if (t) t.setAttribute('aria-expanded', 'false');
+            var btn = menu.__btn;
+            if (btn) {
+                btn.setAttribute('aria-expanded', 'false');
+                var dd = btn.closest('.dd');
+                if (dd) dd.classList.remove('open');
             }
         });
     }
@@ -200,15 +203,15 @@ import { initAnalytics } from './analytics.js';
     }
 
     function toggleRowMenu(btn) {
-        var dd = btn.closest('.dd');
-        var menu = dd ? dd.querySelector('.rdrop') : null;
+        var menu = btn.__rdrop;
         if (!menu) return;
         var wasHidden = menu.hidden;
         closeRowMenus();
         if (wasHidden) {
             positionRowMenu(btn, menu);
             btn.setAttribute('aria-expanded', 'true');
-            dd.classList.add('open');
+            var dd = btn.closest('.dd');
+            if (dd) dd.classList.add('open');
         }
     }
 
@@ -345,7 +348,7 @@ import { initAnalytics } from './analytics.js';
         }
 
         if (!b) {
-            if (!ev.target.closest('.dd,.sbox')) closePops();
+            if (!ev.target.closest('.dd,.sbox,.rdrop')) closePops();
             return;
         }
 
@@ -399,7 +402,7 @@ import { initAnalytics } from './analytics.js';
 
         if (ev.target.closest('.rdrop')) closeRowMenus();
         if (b.closest('.pop') && a !== 'theme') closePops();
-        else if (!ev.target.closest('.dd,.sbox')) closePops();
+        else if (!ev.target.closest('.dd,.sbox,.rdrop')) closePops();
     });
 
     document.addEventListener('input', function (ev) {
@@ -553,6 +556,16 @@ import { initAnalytics } from './analytics.js';
     /* ---------- Deferred init ---------- */
     applyUI();
     syncBulk();
+
+    // Lift every row menu out of the scrollable table so fixed coordinates are exact.
+    document.querySelectorAll('.rdrop').forEach(function (menu) {
+        var dd = menu.closest('.dd');
+        var btn = dd ? dd.querySelector('[data-act="rowmenu"]') : null;
+        if (!btn) return;
+        menu.__btn = btn;
+        btn.__rdrop = menu;
+        document.body.appendChild(menu);
+    });
 
     // Row menus are anchored with fixed coordinates, so keep them closed on scroll/resize.
     window.addEventListener('resize', closeRowMenus);
