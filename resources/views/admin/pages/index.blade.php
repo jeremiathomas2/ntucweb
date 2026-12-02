@@ -36,15 +36,15 @@
                             <div class="rdrop" role="menu" hidden>
                                 <form method="post" action="{{ route('admin.pages.move', [$page, 'up']) }}">
                                     @csrf
-                                    <button type="submit" role="menuitem">Move up</button>
+                                    <button type="submit" role="menuitem">@include('admin.partials.action-icon', ['name' => 'up'])Move up</button>
                                 </form>
                                 <form method="post" action="{{ route('admin.pages.move', [$page, 'down']) }}">
                                     @csrf
-                                    <button type="submit" role="menuitem">Move down</button>
+                                    <button type="submit" role="menuitem">@include('admin.partials.action-icon', ['name' => 'down'])Move down</button>
                                 </form>
                                 <form method="post" action="{{ route('admin.pages.toggleStatus', $page) }}">
                                     @csrf
-                                    <button type="submit" role="menuitem">{{ $page->isPublished() ? 'Unpublish' : 'Publish' }}</button>
+                                    <button type="submit" role="menuitem">@include('admin.partials.action-icon', ['name' => $page->isPublished() ? 'unpublish' : 'publish']){{ $page->isPublished() ? 'Unpublish' : 'Publish' }}</button>
                                 </form>
                             </div>
                         </div>

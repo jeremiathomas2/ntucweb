@@ -78,19 +78,19 @@
                                             data-edit-url="{{ route('admin.'.$segment.'.edit', $item->id) }}"
                                             data-action="{{ route('admin.'.$segment.'.update', $item->id) }}"
                                             data-field="{{ $meta['field'] }}"
-                                            data-singular="{{ $meta['singular'] }}">Edit</button>
+                                            data-singular="{{ $meta['singular'] }}">@include('admin.partials.action-icon', ['name' => 'edit'])Edit</button>
                                     @endif
                                     @if ($canPublish)
                                         <form method="post" action="{{ route('admin.'.$segment.'.toggle', $item->id) }}">
                                             @csrf
-                                            <button type="submit" role="menuitem">{{ $item->isPublished() ? 'Unpublish' : 'Publish' }}</button>
+                                            <button type="submit" role="menuitem">@include('admin.partials.action-icon', ['name' => $item->isPublished() ? 'unpublish' : 'publish']){{ $item->isPublished() ? 'Unpublish' : 'Publish' }}</button>
                                         </form>
                                     @endif
                                     @if ($canDelete)
                                         <form method="post" action="{{ route('admin.'.$segment.'.destroy', $item->id) }}">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" role="menuitem" class="danger" data-confirm="Confirm">Delete</button>
+                                            <button type="submit" role="menuitem" class="danger" data-confirm="Confirm">@include('admin.partials.action-icon', ['name' => 'delete'])Delete</button>
                                         </form>
                                     @endif
                                 </div>

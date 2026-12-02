@@ -59,12 +59,12 @@
                                         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
                                     </button>
                                     <div class="rdrop" role="menu" hidden>
-                                        <a role="menuitem" href="{{ route('admin.roles.edit', $role) }}">Edit</a>
+                                        <a role="menuitem" href="{{ route('admin.roles.edit', $role) }}">@include('admin.partials.action-icon', ['name' => 'edit'])Edit</a>
                                         @unless ($role->is_locked || $role->users_count)
                                             <form method="post" action="{{ route('admin.roles.destroy', $role) }}">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" role="menuitem" class="danger" data-confirm="Confirm delete">Delete</button>
+                                                <button type="submit" role="menuitem" class="danger" data-confirm="Confirm delete">@include('admin.partials.action-icon', ['name' => 'delete'])Delete</button>
                                             </form>
                                         @endunless
                                     </div>

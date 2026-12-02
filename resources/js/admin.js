@@ -200,6 +200,22 @@ import { initAnalytics } from './analytics.js';
         if (top < 8) top = 8;
         menu.style.left = left + 'px';
         menu.style.top = top + 'px';
+
+        // Self-correct: if any ancestor establishes a containing block (e.g. a
+        // transform animation that has not fully settled), the rendered position
+        // drifts from the requested coordinates. Measure with the entrance
+        // animation paused so its transform cannot skew the reading, then
+        // compensate so the panel always lands exactly under its trigger.
+        menu.style.animation = 'none';
+        void menu.offsetWidth;
+        var actual = menu.getBoundingClientRect();
+        menu.style.animation = '';
+        var dx = actual.left - left;
+        var dy = actual.top - top;
+        if (dx || dy) {
+            menu.style.left = (left - dx) + 'px';
+            menu.style.top = (top - dy) + 'px';
+        }
     }
 
     function toggleRowMenu(btn) {

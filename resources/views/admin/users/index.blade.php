@@ -96,17 +96,17 @@
                                 </button>
                                 <div class="rdrop" role="menu" hidden>
                                     @if ($canUpdate)
-                                        <a role="menuitem" href="{{ route('admin.users.edit', $user) }}">Edit</a>
+                                        <a role="menuitem" href="{{ route('admin.users.edit', $user) }}">@include('admin.partials.action-icon', ['name' => 'edit'])Edit</a>
                                         <form method="post" action="{{ route('admin.users.toggle', $user) }}">
                                             @csrf
-                                            <button type="submit" role="menuitem">{{ $user->isActive() ? 'Deactivate' : 'Activate' }}</button>
+                                            <button type="submit" role="menuitem">@include('admin.partials.action-icon', ['name' => $user->isActive() ? 'deactivate' : 'activate']){{ $user->isActive() ? 'Deactivate' : 'Activate' }}</button>
                                         </form>
                                     @endif
                                     @if ($canDelete)
                                         <form method="post" action="{{ route('admin.users.destroy', $user) }}">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" role="menuitem" class="danger" data-confirm="Confirm delete">Delete</button>
+                                            <button type="submit" role="menuitem" class="danger" data-confirm="Confirm delete">@include('admin.partials.action-icon', ['name' => 'delete'])Delete</button>
                                         </form>
                                     @endif
                                 </div>

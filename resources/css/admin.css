@@ -601,7 +601,9 @@ label {
 .fs {
     display: grid;
     gap: .9rem;
-    max-width: 44rem;
+    width: 100%;
+    max-width: 48rem;
+    margin-inline: auto;
 }
 
 .msg {
@@ -2779,11 +2781,19 @@ dialog .mh h2 { margin: 0; }
 .rdrop[hidden] { display: none; }
 @keyframes rdpop { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
 .rdrop a, .rdrop button {
-    display: flex; width: 100%; align-items: center;
+    display: flex; width: 100%; align-items: center; gap: .55rem;
     padding: .55rem .7rem; border: 0; border-radius: 9px;
     background: none; font: inherit; font-weight: 600; font-size: .88rem;
     color: inherit; text-align: left; text-decoration: none; cursor: pointer;
 }
+.rdrop .ac-ic {
+    width: 1.05rem; height: 1.05rem; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 1.9;
+    stroke-linecap: round; stroke-linejoin: round;
+    color: var(--muted);
+}
+.rdrop a:hover .ac-ic, .rdrop button:hover .ac-ic { color: var(--link); }
+.rdrop .danger .ac-ic { color: inherit; }
 .rdrop a:hover, .rdrop button:hover { background: var(--bg); }
 .rdrop button:disabled { opacity: .5; cursor: not-allowed; }
 .rdrop .danger { color: var(--red-d); }
