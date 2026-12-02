@@ -75,4 +75,24 @@ class AuthTest extends TestCase
 
         $this->assertGuest();
     }
+
+    public function test_forgot_password_uses_a_neutral_status_for_unknown_emails(): void
+    {
+        $this->from(route('password.request'))
+            ->post(route('password.email'), ['email' => 'nobody@tucasa.test'])
+            ->assertRedirect(route('password.request'))
+            ->assertSessionHas('status', __('passwords.user'))
+            ->assertSessionHasNoErrors();
+    }
+
+    public function test_forgot_password_gives_the_same_neutral_status_for_known_emails(): void
+    {
+        $this->admin(['email' => 'boss@tucasa.test']);
+
+        $this->from(route('password.request'))
+            ->post(route('password.email'), ['email' => 'boss@tucasa.test'])
+            ->assertRedirect(route('password.request'))
+            ->assertSessionHas('status', __('passwords.user'))
+            ->assertSessionHasNoErrors();
+    }
 }

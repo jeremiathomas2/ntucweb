@@ -3,7 +3,7 @@
 > Persistent record of module completion, acceptance criteria and the final delivery report.
 > Keep this file up to date between working sessions.
 
-Last verified: 2026-12-02 · `php artisan test` → **105 tests, 348 assertions, all passing** (SQLite `:memory:`).
+Last verified: 2026-12-02 · `php artisan test` → **107 tests, 356 assertions, all passing** (SQLite `:memory:`).
 
 Legend — statuses: `NOT STARTED` · `IN PROGRESS` · `IMPLEMENTED` · `TESTING` · `PASSED` · `FAILED` · `BLOCKED`.
 Coverage symbols: ✔ done · — not applicable · ⚠ partial / caveat.
@@ -81,8 +81,8 @@ Coverage symbols: ✔ done · — not applicable · ⚠ partial / caveat.
 | 14 | All pages responsive | ⚠ | Responsive CSS + breakpoints present; **not** browser-automated (no Dusk/Playwright) |
 | 15 | Backend APIs work | ✔ | JSON endpoints (`analytics`, `search`, content edit, settings export) tested |
 | 16 | No critical security vulnerabilities | ✔ | See §18.D |
-| 17 | No critical errors remain | ✔ | `php artisan test` 105/105; route:list clean |
-| 18 | Automated tests executed | ✔ | 105 tests / 348 assertions passing |
+| 17 | No critical errors remain | ✔ | `php artisan test` 107/107; route:list clean |
+| 18 | Automated tests executed | ✔ | 107 tests / 356 assertions passing |
 | 19 | Existing functionality preserved | ✔ | Prior static pages, theme persistence, error pages intact |
 | 20 | All modules have documented results | ✔ | This file (§16, §18.B) |
 
@@ -102,11 +102,12 @@ Coverage symbols: ✔ done · — not applicable · ⚠ partial / caveat.
 - **Modules implemented earlier & verified:** Overview/Analytics, Pages, Inbox, Media, Settings, error pages, theming, motion system.
 - **Features added:** RBAC with roles/permissions, user CRUD + bulk + lockout guard, role editor, audit trail with typed entries, in-app notifications, content pagination/bulk/CSV export, permission-gated UI, self-service **My profile** (edit name/email + change password with current-password check, audit + notification), **CMS-bound public site** (settings, navigation and all content lists read from the database; contact form persists to Inbox), **kebab row-action menus** (three-dot dropdown on every actionable admin table: Content, Pages, Users, Roles; every action shows a leading icon — edit, publish/unpublish, activate/deactivate, move up/down, delete — via a shared `admin.partials.action-icon` component; panels self-correct their position so no transformed ancestor can offset them) and **advanced pagination** (showing X–Y of Z, first/prev/numbered/next/last, rows-per-page selector) on every paginated admin table.
 - **Layout:** the admin content area now fills the available width (`.content { width: 100%; max-width: none }`) so every CMS page — dashboards, tables, media grid, lists, notifications — aligns with the sticky topbar and uses the full viewport on large monitors; single-column forms (`.fs`) are capped at 48rem and centred within the area so they read comfortably instead of being stranded at the left edge.
+- **Forgot-password feedback:** the reset-link screen now always shows the same neutral confirmation message in the green `.alert.ok` block — for addresses that exist and for those that do not — so the page never reveals whether an account is registered (no account enumeration).
 
 ### B. Functionality Testing
 
-- **Total test cases:** 105
-- **Passed:** 105 · **Failed:** 0 · **Blocked:** 0 · **Assertions:** 348
+- **Total test cases:** 107
+- **Passed:** 107 · **Failed:** 0 · **Blocked:** 0 · **Assertions:** 356
 - **Test classes (17):** `AuthTest`, `RbacAuthorizationTest`, `UserManagementTest`, `RoleManagementTest`, `ContentModuleTest`, `AuditLogTest`, `NotificationTest`, `PageManagementTest`, `InboxTest`, `MediaTest`, `SettingsTest`, `ProfileTest`, `WorkflowIntegrationTest`, `PublicSiteTest`, `PublicCmsTest`, `Feature\ExampleTest`, `Unit\ExampleTest`.
 - **Regression:** existing functionality (public pages, error pages, theme) covered by `PublicSiteTest` and unchanged.
 
@@ -196,7 +197,7 @@ php artisan queue:work --tries=3
 **Post-deploy verification**
 ```sh
 php artisan route:list --except-vendor     # expect 89 routes
-php artisan test                           # expect 105 passing
+php artisan test                           # expect 107 passing
 ```
 
 ---
@@ -213,7 +214,7 @@ php artisan test                           # expect 105 passing
 | No simulated backend / bypassed auth | ✔ — real controllers, middleware, DB |
 | No duplicate DB structures | ✔ — additive, driver-portable migrations |
 | No destructive production changes | ✔ — migrations are additive; reset only on explicit action |
-| Do not claim unexecuted tests passed | ✔ — 105 run, reported honestly |
+| Do not claim unexecuted tests passed | ✔ — 107 run, reported honestly |
 | Do not hide errors | ✔ — root causes fixed (pivot name, routes, spinner) |
 | Continue past frontend/dashboard | ✔ — backend, RBAC, tests, docs delivered |
 | Persistent checklist | ✔ — this file |

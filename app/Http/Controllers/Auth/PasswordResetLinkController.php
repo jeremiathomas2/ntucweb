@@ -30,8 +30,10 @@ class PasswordResetLinkController extends Controller
 
         $status = Password::sendResetLink($request->only('email'));
 
-        if ($status === Password::RESET_LINK_SENT) {
-            return back()->with('status', __($status));
+        // Reply with the same neutral message whether or not the address is on
+        // file, so this screen never reveals which accounts exist.
+        if (in_array($status, [Password::RESET_LINK_SENT, Password::INVALID_USER], true)) {
+            return back()->with('status', __('passwords.user'));
         }
 
         throw ValidationException::withMessages([
