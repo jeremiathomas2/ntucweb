@@ -9,9 +9,9 @@
 @endphp
 
 <div class="sum">
-    <div class="chip"><b>{{ $roles->count() }}</b><small>Roles</small></div>
+    <div class="chip"><b>{{ $rolesTotal }}</b><small>Roles</small></div>
     <div class="chip"><b>{{ $permissionTotal }}</b><small>Permissions</small></div>
-    <div class="chip"><b>{{ $roles->sum('users_count') }}</b><small>Assigned users</small></div>
+    <div class="chip"><b>{{ $assignedUsers }}</b><small>Assigned users</small></div>
 </div>
 
 <div class="tb">
@@ -49,19 +49,26 @@
                     </td>
                     <td>{{ $role->users_count }}</td>
                     <td>
-                        <div class="ra">
+                        <div class="racell">
                             @if ($role->is_locked)
                                 <span class="pill dr">Built-in</span>
                             @endif
                             @if ($canManage)
-                                <a class="btn bo bs" href="{{ route('admin.roles.edit', $role) }}">Edit</a>
-                                @unless ($role->is_locked || $role->users_count)
-                                    <form class="inl" method="post" action="{{ route('admin.roles.destroy', $role) }}">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button class="btn bo bs" type="submit" data-confirm="Confirm delete">Delete</button>
-                                    </form>
-                                @endunless
+                                <div class="dd rac">
+                                    <button class="kebab" type="button" data-act="rowmenu" aria-haspopup="true" aria-expanded="false" aria-label="Actions for {{ $role->name }}">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+                                    </button>
+                                    <div class="rdrop" role="menu" hidden>
+                                        <a role="menuitem" href="{{ route('admin.roles.edit', $role) }}">Edit</a>
+                                        @unless ($role->is_locked || $role->users_count)
+                                            <form method="post" action="{{ route('admin.roles.destroy', $role) }}">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" role="menuitem" class="danger" data-confirm="Confirm delete">Delete</button>
+                                            </form>
+                                        @endunless
+                                    </div>
+                                </div>
                             @endif
                         </div>
                     </td>
@@ -70,4 +77,5 @@
         </tbody>
     </table>
 </div>
+@include('admin.partials.pagination', ['paginator' => $roles])
 @endsection

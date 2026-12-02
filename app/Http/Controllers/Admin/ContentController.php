@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\ResolvesPerPage;
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\Content;
@@ -11,6 +12,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ContentController extends Controller
 {
+    use ResolvesPerPage;
+
     /**
      * Resolve the module metadata from the "type" route default.
      */
@@ -36,7 +39,7 @@ class ContentController extends Controller
         $status = (string) $request->query('status', 'all');
 
         $items = $this->filtered($m['type'], $q, $status)
-            ->paginate(10)
+            ->paginate($this->perPage($request, 10))
             ->withQueryString();
 
         $user = Auth::user();

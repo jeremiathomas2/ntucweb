@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\ResolvesPerPage;
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\Role;
@@ -14,6 +15,8 @@ use Illuminate\Validation\ValidationException;
 
 class UserController extends Controller
 {
+    use ResolvesPerPage;
+
     public function index(Request $request)
     {
         $q = trim((string) $request->query('q', ''));
@@ -31,7 +34,7 @@ class UserController extends Controller
             ->when($status === 'active', fn ($query) => $query->where('is_active', true))
             ->when($status === 'inactive', fn ($query) => $query->where('is_active', false))
             ->orderBy('name')
-            ->paginate(12)
+            ->paginate($this->perPage($request, 10))
             ->withQueryString();
 
         return view('admin.users.index', [

@@ -100,7 +100,7 @@ Coverage symbols: ✔ done · — not applicable · ⚠ partial / caveat.
 - **Total submenu/action routes:** 89 registered routes (81 under `/admin`, 8 public).
 - **Modules upgraded this workstream:** Users, Roles & permissions, Audit log, Notifications, Content (Events/News/Articles/Blog), Sidebar (RBAC-aware), Topbar (role label + notification bell), login (button spin/disable).
 - **Modules implemented earlier & verified:** Overview/Analytics, Pages, Inbox, Media, Settings, error pages, theming, motion system.
-- **Features added:** RBAC with roles/permissions, user CRUD + bulk + lockout guard, role editor, audit trail with typed entries, in-app notifications, content pagination/bulk/CSV export, permission-gated UI, self-service **My profile** (edit name/email + change password with current-password check, audit + notification), **CMS-bound public site** (settings, navigation and all content lists read from the database; contact form persists to Inbox).
+- **Features added:** RBAC with roles/permissions, user CRUD + bulk + lockout guard, role editor, audit trail with typed entries, in-app notifications, content pagination/bulk/CSV export, permission-gated UI, self-service **My profile** (edit name/email + change password with current-password check, audit + notification), **CMS-bound public site** (settings, navigation and all content lists read from the database; contact form persists to Inbox), **kebab row-action menus** (three-dot dropdown on every actionable admin table: Content, Pages, Users, Roles) and **advanced pagination** (showing X–Y of Z, first/prev/numbered/next/last, rows-per-page selector) on every paginated admin table.
 
 ### B. Functionality Testing
 
@@ -130,7 +130,7 @@ Coverage symbols: ✔ done · — not applicable · ⚠ partial / caveat.
 
 ### E. Performance
 
-- **Query optimizations:** eager-load `role`, `.ofType()` scopes, aggregated counts, `Analytics` caching, windowed pagination (users 12, activity 20, notifications 15, content 10).
+- **Query optimizations:** eager-load `role`, `.ofType()` scopes, aggregated counts, `Analytics` caching, windowed pagination with a user-selectable rows-per-page (10/25/50/100; defaults: content 10, users 10, activity 25, notifications 25, pages 25, roles 25).
 - **Rendering improvements:** server-rendered lists + client-side sort/filter; skeleton loaders; Chart.js tree-shaken named imports.
 - **Caching:** analytics response cached by filter params; config/route/view caches standard.
 - **Identified bottlenecks:** none critical at current data volume. N+1 avoided via eager loading. Analytics aggregates run on demand.

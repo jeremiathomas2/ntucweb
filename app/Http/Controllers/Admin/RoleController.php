@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\ResolvesPerPage;
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\Permission;
 use App\Models\Role;
+use App\Models\User;
 use Database\Seeders\AccessSeeder;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -13,11 +15,15 @@ use Illuminate\Validation\ValidationException;
 
 class RoleController extends Controller
 {
-    public function index()
+    use ResolvesPerPage;
+
+    public function index(Request $request)
     {
         return view('admin.roles.index', [
             'pageTitle' => 'Roles & permissions',
-            'roles' => Role::with('permissions')->withCount('users')->orderBy('name')->get(),
+            'roles' => Role::with('permissions')->withCount('users')->orderBy('name')->paginate($this->perPage($request, 25))->withQueryString(),
+            'rolesTotal' => Role::count(),
+            'assignedUsers' => User::whereNotNull('role_id')->count(),
             'catalogue' => AccessSeeder::catalogue(),
             'permissionTotal' => Permission::count(),
         ]);

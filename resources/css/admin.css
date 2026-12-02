@@ -2741,6 +2741,54 @@ dialog .mh h2 { margin: 0; }
 .pg-n.on { background: var(--blue); border-color: var(--blue); color: #fff; }
 .pg-gap { color: var(--muted); padding: 0 .15rem; }
 .is-disabled { opacity: .5; pointer-events: none; }
+.pg-size { display: flex; align-items: center; }
+.pg-size-lbl { display: inline-flex; align-items: center; gap: .45rem; color: var(--muted); font-size: .85rem; font-weight: 600; }
+.pg-size select {
+    padding: .4rem 1.9rem .4rem .7rem;
+    border: 1.5px solid var(--line); border-radius: 10px;
+    background: var(--surface); font-weight: 700; cursor: pointer;
+}
+.pg-edge { font-size: .95rem; }
+.pg-lbl { padding: 0 .1rem; }
+
+/* ---- Row action (kebab) menu ---- */
+.kebab {
+    width: 2.3rem; height: 2.3rem; flex: none;
+    display: grid; place-items: center;
+    border: 1.5px solid var(--line); border-radius: 10px;
+    background: var(--surface); color: var(--muted); cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.kebab:hover, .dd.open .kebab { border-color: var(--blue); color: var(--link); }
+.kebab svg { width: 1.15rem; height: 1.15rem; fill: currentColor; stroke: none; }
+
+.rac { display: inline-block; }
+.dd.rac { position: relative; }
+.racell { display: flex; gap: .5rem; align-items: center; justify-content: flex-end; }
+
+.rdrop {
+    position: fixed; z-index: 80;
+    min-width: 11rem; max-width: min(16rem, 92vw);
+    padding: .35rem;
+    display: grid; gap: .1rem;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 20px 50px -18px rgba(31, 23, 48, .45);
+    animation: rdpop var(--dur-xfast) var(--ease-out) both;
+}
+.rdrop[hidden] { display: none; }
+@keyframes rdpop { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
+.rdrop a, .rdrop button {
+    display: flex; width: 100%; align-items: center;
+    padding: .55rem .7rem; border: 0; border-radius: 9px;
+    background: none; font: inherit; font-weight: 600; font-size: .88rem;
+    color: inherit; text-align: left; text-decoration: none; cursor: pointer;
+}
+.rdrop a:hover, .rdrop button:hover { background: var(--bg); }
+.rdrop button:disabled { opacity: .5; cursor: not-allowed; }
+.rdrop .danger { color: var(--red-d); }
+.rdrop .danger:hover { background: var(--red-l); }
+.rdrop form { margin: 0; }
 
 /* ---- Bulk action bar ---- */
 .bulkbar {
@@ -2790,6 +2838,8 @@ html[data-theme="dark"] .bulkbar { background: rgba(62, 173, 233, .14); }
 @media (max-width: 640px) {
     .pg-links { width: 100%; }
     .sum .chip { flex: 1; min-width: 6rem; }
+    .racell { justify-content: flex-start; }
+    .pager { gap: .55rem; }
 }
 
 /* ---- Reduced motion: keep essentials, drop decoration ---- */

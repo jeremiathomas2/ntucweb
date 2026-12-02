@@ -66,29 +66,34 @@
                         <td>{{ optional($item->date)->format('M j, Y') }}</td>
                         <td><span class="pill {{ $item->isPublished() ? 'pub' : 'dr' }}">{{ $item->isPublished() ? 'Published' : 'Draft' }}</span></td>
                         <td>
-                            <div class="ra">
-                                @if ($canUpdate)
-                                    <button class="btn bo bs" type="button"
-                                        data-act="edit"
-                                        data-id="{{ $item->id }}"
-                                        data-edit-url="{{ route('admin.'.$segment.'.edit', $item->id) }}"
-                                        data-action="{{ route('admin.'.$segment.'.update', $item->id) }}"
-                                        data-field="{{ $meta['field'] }}"
-                                        data-singular="{{ $meta['singular'] }}">Edit</button>
-                                @endif
-                                @if ($canPublish)
-                                    <form class="inl" method="post" action="{{ route('admin.'.$segment.'.toggle', $item->id) }}">
-                                        @csrf
-                                        <button class="btn bo bs" type="submit">{{ $item->isPublished() ? 'Unpublish' : 'Publish' }}</button>
-                                    </form>
-                                @endif
-                                @if ($canDelete)
-                                    <form class="inl" method="post" action="{{ route('admin.'.$segment.'.destroy', $item->id) }}">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button class="btn bo bs" type="submit" data-confirm="Confirm">Delete</button>
-                                    </form>
-                                @endif
+                            <div class="dd rac">
+                                <button class="kebab" type="button" data-act="rowmenu" aria-haspopup="true" aria-expanded="false" aria-label="Actions for {{ $item->title }}">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+                                </button>
+                                <div class="rdrop" role="menu" hidden>
+                                    @if ($canUpdate)
+                                        <button type="button" role="menuitem"
+                                            data-act="edit"
+                                            data-id="{{ $item->id }}"
+                                            data-edit-url="{{ route('admin.'.$segment.'.edit', $item->id) }}"
+                                            data-action="{{ route('admin.'.$segment.'.update', $item->id) }}"
+                                            data-field="{{ $meta['field'] }}"
+                                            data-singular="{{ $meta['singular'] }}">Edit</button>
+                                    @endif
+                                    @if ($canPublish)
+                                        <form method="post" action="{{ route('admin.'.$segment.'.toggle', $item->id) }}">
+                                            @csrf
+                                            <button type="submit" role="menuitem">{{ $item->isPublished() ? 'Unpublish' : 'Publish' }}</button>
+                                        </form>
+                                    @endif
+                                    @if ($canDelete)
+                                        <form method="post" action="{{ route('admin.'.$segment.'.destroy', $item->id) }}">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" role="menuitem" class="danger" data-confirm="Confirm">Delete</button>
+                                        </form>
+                                    @endif
+                                </div>
                             </div>
                         </td>
                     </tr>

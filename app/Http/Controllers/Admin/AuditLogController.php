@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\ResolvesPerPage;
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\User;
@@ -11,6 +12,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AuditLogController extends Controller
 {
+    use ResolvesPerPage;
+
     /**
      * The available activity types for filtering.
      *
@@ -26,7 +29,7 @@ class AuditLogController extends Controller
 
         return view('admin.activity.index', [
             'pageTitle' => 'Audit log',
-            'entries' => $query->with('user')->orderByDesc('id')->paginate(20)->withQueryString(),
+            'entries' => $query->with('user')->orderByDesc('id')->paginate($this->perPage($request, 25))->withQueryString(),
             'users' => User::orderBy('name')->get(['id', 'name', 'email']),
             'types' => self::TYPES,
             'q' => $filters['q'],

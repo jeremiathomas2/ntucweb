@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\ResolvesPerPage;
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\Page;
@@ -9,11 +10,13 @@ use Illuminate\Http\Request;
 
 class PageController extends Controller
 {
-    public function index()
+    use ResolvesPerPage;
+
+    public function index(Request $request)
     {
         return view('admin.pages.index', [
             'pageTitle' => 'Pages and menu',
-            'pages' => Page::orderBy('position')->orderBy('id')->get(),
+            'pages' => Page::orderBy('position')->orderBy('id')->paginate($this->perPage($request, 25))->withQueryString(),
         ]);
     }
 

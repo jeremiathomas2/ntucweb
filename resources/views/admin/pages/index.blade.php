@@ -29,19 +29,24 @@
                         </form>
                     </td>
                     <td>
-                        <div class="ra">
-                            <form class="inl" method="post" action="{{ route('admin.pages.move', [$page, 'up']) }}">
-                                @csrf
-                                <button class="btn bo bs" type="submit" aria-label="Move up">&uarr;</button>
-                            </form>
-                            <form class="inl" method="post" action="{{ route('admin.pages.move', [$page, 'down']) }}">
-                                @csrf
-                                <button class="btn bo bs" type="submit" aria-label="Move down">&darr;</button>
-                            </form>
-                            <form class="inl" method="post" action="{{ route('admin.pages.toggleStatus', $page) }}">
-                                @csrf
-                                <button class="btn bo bs" type="submit">{{ $page->isPublished() ? 'Unpublish' : 'Publish' }}</button>
-                            </form>
+                        <div class="dd rac">
+                            <button class="kebab" type="button" data-act="rowmenu" aria-haspopup="true" aria-expanded="false" aria-label="Actions for {{ $page->title }}">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+                            </button>
+                            <div class="rdrop" role="menu" hidden>
+                                <form method="post" action="{{ route('admin.pages.move', [$page, 'up']) }}">
+                                    @csrf
+                                    <button type="submit" role="menuitem">Move up</button>
+                                </form>
+                                <form method="post" action="{{ route('admin.pages.move', [$page, 'down']) }}">
+                                    @csrf
+                                    <button type="submit" role="menuitem">Move down</button>
+                                </form>
+                                <form method="post" action="{{ route('admin.pages.toggleStatus', $page) }}">
+                                    @csrf
+                                    <button type="submit" role="menuitem">{{ $page->isPublished() ? 'Unpublish' : 'Publish' }}</button>
+                                </form>
+                            </div>
                         </div>
                     </td>
                 </tr>
@@ -49,5 +54,6 @@
         </tbody>
     </table>
 </div>
-<p style="color:var(--muted)">Menu order follows this list. Use the arrows to reorder.</p>
+@include('admin.partials.pagination', ['paginator' => $pages])
+<p style="color:var(--muted)">Menu order follows this list. Use the actions menu to reorder pages.</p>
 @endsection

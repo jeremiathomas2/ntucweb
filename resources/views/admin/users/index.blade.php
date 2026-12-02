@@ -90,21 +90,26 @@
                         </td>
                         <td>{{ $user->last_login_at?->diffForHumans() ?? 'Never' }}</td>
                         <td>
-                            <div class="ra">
-                                @if ($canUpdate)
-                                    <a class="btn bo bs" href="{{ route('admin.users.edit', $user) }}">Edit</a>
-                                    <form class="inl" method="post" action="{{ route('admin.users.toggle', $user) }}">
-                                        @csrf
-                                        <button class="btn bo bs" type="submit">{{ $user->isActive() ? 'Deactivate' : 'Activate' }}</button>
-                                    </form>
-                                @endif
-                                @if ($canDelete)
-                                    <form class="inl" method="post" action="{{ route('admin.users.destroy', $user) }}">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button class="btn bo bs" type="submit" data-confirm="Confirm delete">Delete</button>
-                                    </form>
-                                @endif
+                            <div class="dd rac">
+                                <button class="kebab" type="button" data-act="rowmenu" aria-haspopup="true" aria-expanded="false" aria-label="Actions for {{ $user->name }}">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+                                </button>
+                                <div class="rdrop" role="menu" hidden>
+                                    @if ($canUpdate)
+                                        <a role="menuitem" href="{{ route('admin.users.edit', $user) }}">Edit</a>
+                                        <form method="post" action="{{ route('admin.users.toggle', $user) }}">
+                                            @csrf
+                                            <button type="submit" role="menuitem">{{ $user->isActive() ? 'Deactivate' : 'Activate' }}</button>
+                                        </form>
+                                    @endif
+                                    @if ($canDelete)
+                                        <form method="post" action="{{ route('admin.users.destroy', $user) }}">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" role="menuitem" class="danger" data-confirm="Confirm delete">Delete</button>
+                                        </form>
+                                    @endif
+                                </div>
                             </div>
                         </td>
                     </tr>

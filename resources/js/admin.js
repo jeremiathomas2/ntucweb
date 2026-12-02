@@ -164,6 +164,52 @@ import { initAnalytics } from './analytics.js';
         ['np', 'pp', 'res'].forEach(function (id) { var el = $(id); if (el) el.hidden = true; });
         var b = $('bellb'); if (b) b.setAttribute('aria-expanded', 'false');
         var p = $('pfb'); if (p) p.setAttribute('aria-expanded', 'false');
+        closeRowMenus();
+    }
+
+    /* ---------- Row action (kebab) menus ---------- */
+    function closeRowMenus() {
+        document.querySelectorAll('.rdrop:not([hidden])').forEach(function (menu) {
+            menu.hidden = true;
+            menu.style.left = '';
+            menu.style.top = '';
+            var dd = menu.closest('.dd');
+            if (dd) {
+                dd.classList.remove('open');
+                var t = dd.querySelector('[data-act="rowmenu"]');
+                if (t) t.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
+
+    function positionRowMenu(btn, menu) {
+        menu.hidden = false;
+        menu.style.left = '0px';
+        menu.style.top = '0px';
+        var r = btn.getBoundingClientRect();
+        var mw = menu.offsetWidth;
+        var mh = menu.offsetHeight;
+        var left = r.right - mw;
+        if (left < 8) left = 8;
+        if (left + mw > window.innerWidth - 8) left = window.innerWidth - 8 - mw;
+        var top = r.bottom + 6;
+        if (top + mh > window.innerHeight - 8) top = r.top - 6 - mh;
+        if (top < 8) top = 8;
+        menu.style.left = left + 'px';
+        menu.style.top = top + 'px';
+    }
+
+    function toggleRowMenu(btn) {
+        var dd = btn.closest('.dd');
+        var menu = dd ? dd.querySelector('.rdrop') : null;
+        if (!menu) return;
+        var wasHidden = menu.hidden;
+        closeRowMenus();
+        if (wasHidden) {
+            positionRowMenu(btn, menu);
+            btn.setAttribute('aria-expanded', 'true');
+            dd.classList.add('open');
+        }
     }
 
     /* ---------- Content dialog ---------- */
@@ -306,6 +352,7 @@ import { initAnalytics } from './analytics.js';
         var a = b.dataset.act;
 
         if (a === 'menu') { toggleMenu(); }
+        else if (a === 'rowmenu') { toggleRowMenu(b); return; }
         else if (a === 'theme') {
             var r = document.documentElement;
             var dk = r.dataset.theme === 'dark' || (!r.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
@@ -350,6 +397,7 @@ import { initAnalytics } from './analytics.js';
         else if (a === 'sclose') { var sr2 = $('sr'); if (sr2) sr2.classList.remove('open'); var gs2 = $('gs'); if (gs2) gs2.value = ''; closePops(); return; }
         else if (a === 'rail') { UI.col = !UI.col; saveUI(); applyUI(); return; }
 
+        if (ev.target.closest('.rdrop')) closeRowMenus();
         if (b.closest('.pop') && a !== 'theme') closePops();
         else if (!ev.target.closest('.dd,.sbox')) closePops();
     });
@@ -410,6 +458,7 @@ import { initAnalytics } from './analytics.js';
             if (t.form) { formLoading(t.form); t.form.submit(); }
         }
         if (t.dataset && t.dataset.act === 'pnav' && t.form) { t.form.submit(); }
+        if (t.dataset && t.dataset.act === 'perpage' && t.form) { t.form.submit(); }
         if (t.id === 'flt' && t.form) { t.form.submit(); }
     });
 
@@ -504,6 +553,10 @@ import { initAnalytics } from './analytics.js';
     /* ---------- Deferred init ---------- */
     applyUI();
     syncBulk();
+
+    // Row menus are anchored with fixed coordinates, so keep them closed on scroll/resize.
+    window.addEventListener('resize', closeRowMenus);
+    window.addEventListener('scroll', closeRowMenus, true);
 
     document.querySelectorAll('.st b').forEach(countUp);
 

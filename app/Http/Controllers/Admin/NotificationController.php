@@ -2,19 +2,22 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\ResolvesPerPage;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Notifications\DatabaseNotification;
 
 class NotificationController extends Controller
 {
+    use ResolvesPerPage;
+
     public function index(Request $request)
     {
         $user = $request->user();
 
         return view('admin.notifications.index', [
             'pageTitle' => 'Notifications',
-            'notifications' => $user->notifications()->paginate(15),
+            'notifications' => $user->notifications()->paginate($this->perPage($request, 25))->withQueryString(),
             'unread' => $user->unreadNotifications()->count(),
         ]);
     }
