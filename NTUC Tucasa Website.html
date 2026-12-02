@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NTUC Tucasa – Adventist Church</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#3eade9;--blue-d:#1b7fb5;--blue-l:#e6f4fc;--purple:#7b4a98;--purple-d:#5e3578;--purple-l:#f2ebf7;--red:#e53a3b;--red-d:#c22b2c;--red-l:#fdecec;
+--bg:#fff;--bg2:#f7f9fc;--surface:#fff;--ink:#1f1730;--muted:#5b5368;--line:#e4dfeb;--link:#1b7fb5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140f1b;--bg2:#1a1423;--surface:#21192c;--ink:#f3eef8;--muted:#b9afc7;--line:#33283f;--link:#6cc4f2;--blue-l:#13293a;--purple-l:#2a1d37;--red-l:#3a1a1c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#140f1b;--bg2:#1a1423;--surface:#21192c;--ink:#f3eef8;--muted:#b9afc7;--line:#33283f;--link:#6cc4f2;--blue-l:#13293a;--purple-l:#2a1d37;--red-l:#3a1a1c;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 96px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em;letter-spacing:-.02em;font-weight:800}
+h1{font-size:clamp(2.4rem,6vw,4.4rem)}h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}h3{font-size:1.2rem;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:74rem;margin:0 auto;padding:0 1.25rem}
+.sec{padding:clamp(3.5rem,8vw,6rem) 0}.alt{background:var(--bg2)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:700 .95rem/1 "DM Sans",sans-serif;padding:.9rem 1.3rem;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none!important;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:var(--purple-d);color:#fff}.btn-p:hover{background:var(--purple)}
+.btn-o{border-color:var(--blue-d);color:var(--link);background:transparent}
+.btn-r{background:var(--red-d);color:#fff}
+/* top bar */
+.top{background:var(--purple-d);color:#fff;font-size:.85rem}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:2.5rem;flex-wrap:wrap}
+.top a{color:#fff}.top ul{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0;align-items:center}
+.top .verse{opacity:.9}
+.soc a{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:rgba(255,255,255,.14)}
+.soc a:hover{background:var(--red)}.soc svg{width:.9rem;height:.9rem;fill:currentColor}
+.tbtn{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:.15rem .7rem;font:inherit;cursor:pointer}
+/* header */
+header.main{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+header.main .wrap{display:flex;align-items:center;justify-content:space-between;min-height:4.4rem;gap:1rem}
+.logo{display:flex;align-items:center;gap:.7rem;color:var(--ink)!important;text-decoration:none!important;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.logo small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;letter-spacing:0}
+nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:.55rem .85rem;border-radius:999px;color:var(--ink);font-weight:600;font-size:.95rem}
+nav a:hover,nav a.on{background:var(--blue-l);color:var(--link);text-decoration:none}
+.burger{display:none;background:var(--purple-l);border:0;border-radius:12px;width:2.8rem;height:2.8rem;cursor:pointer;color:var(--purple-d)}
+.hd-actions{display:flex;gap:.6rem;align-items:center}
+@media(max-width:900px){.burger{display:block}.hd-actions .btn{display:none}
+nav{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);display:none;padding:.5rem 1.25rem 1rem}
+nav.open{display:block}nav ul{flex-direction:column}.top .verse{display:none}}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 78% 45%,var(--blue-l),transparent 70%),radial-gradient(40% 50% at 10% 90%,var(--purple-l),transparent 70%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:2rem;min-height:min(80vh,40rem);padding-top:3rem;padding-bottom:3rem}
+.hero p.lead{font-size:1.2rem;color:var(--muted)}
+.pill{display:inline-flex;gap:.5rem;align-items:center;background:var(--red-l);color:var(--red-d);font-weight:700;font-size:.85rem;padding:.35rem .8rem;border-radius:999px;margin-bottom:1.2rem}
+html[data-theme="dark"] .pill{color:#ff8d8e}
+.pill i{width:.55rem;height:.55rem;border-radius:50%;background:var(--red);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
+#globe{width:100%;aspect-ratio:1;max-width:36rem;justify-self:center;display:block}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;min-height:0}#globe{order:-1;max-width:20rem}}
+/* sub hero */
+.sub{padding:0 0 1rem}
+.slides{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:21/8;min-height:15rem;margin-top:-1px;box-shadow:0 12px 40px -16px rgba(94,53,120,.45)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s;display:flex;align-items:flex-end;padding:clamp(1.2rem,4vw,2.6rem);color:#fff}
+.slide.on{opacity:1}
+.slide svg{position:absolute;inset:0;width:100%;height:100%}
+.slide div{position:relative;max-width:34rem}.slide h3{font-size:clamp(1.3rem,3vw,2rem);margin-bottom:.3rem}.slide p{margin:0;opacity:.95}
+.s1{background:linear-gradient(120deg,#1b7fb5,#3eade9)}.s2{background:linear-gradient(120deg,#5e3578,#7b4a98)}.s3{background:linear-gradient(120deg,#b42425,#e53a3b 70%,#7b4a98)}
+.ctl{position:absolute;right:1.2rem;bottom:1.2rem;display:flex;gap:.5rem;align-items:center;z-index:2}
+.ctl button{width:2.5rem;height:2.5rem;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#5e3578;cursor:pointer;font-size:1.1rem;font-weight:700}
+.dots{display:flex;gap:.4rem;margin-right:.5rem}.dots b{width:.6rem;height:.6rem;border-radius:50%;background:rgba(255,255,255,.5)}.dots b.on{background:#fff;width:1.6rem;border-radius:999px}
+@media(max-width:640px){.slides{aspect-ratio:auto;height:22rem}.ctl{right:.8rem;bottom:.8rem}.slide div{padding-bottom:3.2rem}}
+/* sections */
+.head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.head p{color:var(--muted);margin:0}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.5rem;display:flex;flex-direction:column;gap:.3rem}
+.card .meta{font-size:.85rem;color:var(--muted)}
+.date{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:4rem;height:4.4rem;border-radius:16px;font-weight:800;line-height:1.05;color:#fff;margin-bottom:.6rem}
+.date small{font-size:.75rem;font-weight:500}.date span{font-size:1.6rem}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat{border-radius:20px;padding:1.4rem;color:#fff}.stat b{font-size:2.2rem;display:block;letter-spacing:-.02em}
+.news{display:grid;grid-template-columns:1.4fr 1fr;gap:1.25rem}
+.feat{border-radius:24px;color:#fff;padding:2rem;min-height:20rem;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(160deg,var(--purple),var(--purple-d) 60%,#3b2150);position:relative;overflow:hidden}
+.feat::after{content:"";position:absolute;right:-4rem;top:-4rem;width:16rem;height:16rem;border-radius:50%;background:var(--blue);opacity:.35}
+.feat *{position:relative;z-index:1}.feat a{color:#fff}
+.list{display:flex;flex-direction:column;gap:1.25rem}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;width:max-content}
+.t-b{background:var(--blue-l);color:var(--link)}.t-p{background:var(--purple-l);color:var(--purple-d)}.t-r{background:var(--red-l);color:var(--red-d)}
+html[data-theme="dark"] .t-p{color:#d4b3ea}
+@media(max-width:900px){.about,.news{grid-template-columns:1fr}}
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem}
+@media(max-width:900px){.contact{grid-template-columns:1fr}}
+form{display:grid;gap:1rem}label{font-weight:700;font-size:.9rem;display:grid;gap:.35rem}
+input,textarea{font:inherit;padding:.8rem 1rem;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}
+input:focus,textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(62,173,233,.3)}
+.ok{display:none;background:var(--blue-l);color:var(--link);padding:.8rem 1rem;border-radius:14px;font-weight:700}
+.ci{display:flex;gap:.8rem;margin-bottom:1rem;align-items:flex-start}.ci i{flex:none;width:2.6rem;height:2.6rem;border-radius:14px;display:grid;place-items:center;font-style:normal;color:#fff;font-weight:800}
+/* footer */
+footer{background:#241530;color:#d9cfe6;padding:4rem 0 0}
+footer a{color:#d9cfe6}footer a:hover{color:#fff}
+footer h4{color:#fff;margin:0 0 1rem;font-size:1rem}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:2.5rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.news-f{display:flex;gap:.5rem;margin-top:.8rem}.news-f input{flex:1;min-width:0;border-color:#4a3560;background:#2f1d3f;color:#fff}
+.bar{border-top:1px solid #3d2a50;margin-top:3rem;padding:1.2rem 0;font-size:.85rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.bar ul{display:flex;gap:1.2rem}
+@media(max-width:900px){.fg{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<span class="verse">“Go ye therefore, and teach all nations.” – Matthew 28:19</span>
+<ul>
+<li><a href="#contacts">+255 000 000 000</a></li>
+<li><a href="#contacts">info@ntuctucasa.org</a></li>
+<li class="soc"><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 22v-8h3l.5-3.5H13V8.3c0-1 .4-1.8 1.8-1.8h1.8V3.4C16.2 3.3 15.2 3.2 14 3.2c-2.6 0-4.4 1.6-4.4 4.5v2.8H6.6V14h3v8z"/></svg></a><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3zm0 1.8A2.7 2.7 0 0 0 4.8 7.5v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7zM12 7.8a4.2 4.2 0 1 1 0 8.4 4.2 4.2 0 0 1 0-8.4zm0 1.8a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z"/></svg></a></li>
+<li><button class="tbtn" id="theme" aria-label="Toggle light or dark theme">Theme</button></li>
+</ul></div></div>
+
+<header class="main"><div class="wrap">
+<a class="logo" href="#home"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="21" fill="#7b4a98"/><path d="M5 25C12 14 30 14 37 25C30 20 12 20 5 25Z" fill="#3eade9"/><circle cx="21" cy="21" r="5" fill="#fff"/><path d="M21 8v26" stroke="#e53a3b" stroke-width="3" stroke-linecap="round"/></svg><span>NTUC Tucasa<small>Seventh-day Adventist Church</small></span></a>
+<nav id="nav" aria-label="Main"><ul>
+<li><a href="#home" class="on">Home</a></li><li><a href="#events">Events</a></li><li><a href="#about">About</a></li><li><a href="#news">News</a></li><li><a href="#articles">Articles</a></li><li><a href="#blog">Blog</a></li><li><a href="#contacts">Contacts</a></li></ul></nav>
+<div class="hd-actions"><a class="btn btn-r" href="#contacts">Give</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap">
+<div>
+<span class="pill"><i></i>Next: Camp meeting registration is open</span>
+<h1>One message, carried to every nation.</h1>
+<p class="lead">Welcome to NTUC Tucasa. Join worship, serve your community, and grow in faith with us.</p>
+<div class="cta"><a class="btn btn-p" href="#events">See upcoming events</a><a class="btn btn-o" href="#about">Learn about us</a></div>
+</div>
+<canvas id="globe" role="img" aria-label="Interactive globe of the world. Move the cursor to steer it, or drag to spin."></canvas>
+</div></section>
+
+<section class="sub"><div class="wrap">
+<div class="slides" id="slides" aria-roledescription="carousel" aria-label="Highlights">
+<div class="slide s1 on"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="650" cy="80" r="140" fill="#fff" opacity=".18"/><circle cx="560" cy="250" r="90" fill="#7b4a98" opacity=".35"/><path d="M0 260C150 200 300 290 480 230S720 210 800 250V300H0z" fill="#fff" opacity=".22"/></svg><div><h3>Worship together every Sabbath</h3><p>Sabbath School, divine service and youth programs for every age.</p></div></div>
+<div class="slide s2"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="150" cy="60" r="120" fill="#3eade9" opacity=".35"/><rect x="560" y="40" width="170" height="170" rx="40" fill="#e53a3b" opacity=".3" transform="rotate(18 645 125)"/><path d="M0 280C200 230 380 270 560 220S740 240 800 230V300H0z" fill="#fff" opacity=".16"/></svg><div><h3>Youth and young adults</h3><p>Leadership training, music, mission trips and fellowship.</p></div></div>
+<div class="slide s3"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="700" cy="220" r="150" fill="#fff" opacity=".15"/><circle cx="120" cy="90" r="70" fill="#3eade9" opacity=".4"/><path d="M0 250C180 290 320 200 520 240S720 250 800 220V300H0z" fill="#fff" opacity=".2"/></svg><div><h3>Serving our communities</h3><p>Health outreach, education and relief where it is needed most.</p></div></div>
+<div class="ctl"><div class="dots" id="dots"><b class="on"></b><b></b><b></b></div><button id="prev" aria-label="Previous slide">‹</button><button id="next" aria-label="Next slide">›</button></div>
+</div></div></section>
+
+<section class="sec" id="events"><div class="wrap">
+<div class="head"><div><h2>Upcoming events</h2><p>Gatherings, trainings and celebrations near you.</p></div><a class="btn btn-o" href="#contacts">Submit an event</a></div>
+<div class="grid">
+<article class="card"><span class="date" style="background:var(--blue-d)"><small>DEC</small><span>12</span></span><h3>Annual camp meeting</h3><span class="meta">3 days · Main campus</span><p>Preaching, music, seminars and children’s programs.</p><a href="#contacts">Register</a></article>
+<article class="card"><span class="date" style="background:var(--purple)"><small>DEC</small><span>20</span></span><h3>Youth leadership summit</h3><span class="meta">Saturday · Auditorium</span><p>Skills workshops and mentoring for young leaders.</p><a href="#contacts">Join the summit</a></article>
+<article class="card"><span class="date" style="background:var(--red-d)"><small>JAN</small><span>09</span></span><h3>Community health fair</h3><span class="meta">All day · Town square</span><p>Free screenings, nutrition talks and family care.</p><a href="#contacts">Volunteer</a></article>
+</div></div></section>
+
+<section class="sec alt" id="about"><div class="wrap about">
+<div><h2>A family of faith, serving with hope</h2>
+<p>NTUC Tucasa unites congregations, schools and ministries in sharing the good news of Jesus Christ and caring for whole people: mind, body and spirit.</p>
+<p>Whether you are new to the faith or have walked with us for years, you have a place here.</p>
+<a class="btn btn-p" href="#contacts">Find a church near you</a></div>
+<div class="stats">
+<div class="stat" style="background:var(--blue-d)"><b>120+</b>Congregations</div>
+<div class="stat" style="background:var(--purple)"><b>35</b>Schools and clinics</div>
+<div class="stat" style="background:var(--red-d)"><b>15k</b>Members</div>
+<div class="stat" style="background:var(--purple-d)"><b>7</b>Ministries</div>
+</div></div></section>
+
+<section class="sec" id="news"><div class="wrap">
+<div class="head"><div><h2>Latest news</h2><p>What is happening across our territory.</p></div></div>
+<div class="news">
+<article class="feat"><span class="tag t-r" style="background:#fff">Featured</span><h3 style="font-size:1.8rem;margin-top:.8rem">New church dedicated after two years of community building</h3><p>Hundreds gathered to dedicate a new sanctuary, built largely by volunteers.</p><a href="#contacts">Read the story</a></article>
+<div class="list">
+<article class="card"><span class="tag t-b">Education</span><h3>Scholarships open for the new school year</h3><span class="meta">28 Nov 2026</span></article>
+<article class="card"><span class="tag t-p">Health</span><h3>Mobile clinic reaches five more villages</h3><span class="meta">20 Nov 2026</span></article>
+</div></div></div></section>
+
+<section class="sec alt" id="articles"><div class="wrap">
+<div class="head"><div><h2>Articles</h2><p>Study, reflection and guidance for daily life.</p></div></div>
+<div class="grid">
+<article class="card"><span class="tag t-p">Faith</span><h3>Finding rest in a restless world</h3><p>What the Sabbath offers to busy families.</p><span class="meta">6 min read</span></article>
+<article class="card"><span class="tag t-b">Bible study</span><h3>Reading the Gospels with fresh eyes</h3><p>A simple method for personal study.</p><span class="meta">8 min read</span></article>
+<article class="card"><span class="tag t-r">Family</span><h3>Raising children who love to serve</h3><p>Practical ideas from parents and teachers.</p><span class="meta">5 min read</span></article>
+</div></div></section>
+
+<section class="sec" id="blog"><div class="wrap">
+<div class="head"><div><h2>From the blog</h2><p>Stories and voices from our members.</p></div></div>
+<div class="grid">
+<article class="card"><h3>A pastor’s notes from the road</h3><span class="meta">By the Union office · 2 Dec 2026</span><p>Lessons from visiting churches in remote districts.</p></article>
+<article class="card"><h3>Why I joined the music ministry</h3><span class="meta">By a choir member · 25 Nov 2026</span><p>How singing together changed one family’s story.</p></article>
+<article class="card"><h3>Ten years of Pathfinders</h3><span class="meta">By the youth team · 18 Nov 2026</span><p>A look back at camps, badges and friendships.</p></article>
+</div></div></section>
+
+<section class="sec alt" id="contacts"><div class="wrap contact">
+<div><h2>Contact us</h2><p>Questions, prayer requests or event ideas? Send a message and we will reply soon.</p>
+<div class="ci"><i style="background:var(--blue-d)">A</i><div><b>Office</b><br>NTUC Tucasa Headquarters, Mwanza</div></div>
+<div class="ci"><i style="background:var(--purple)">P</i><div><b>Phone</b><br>+255 000 000 000</div></div>
+<div class="ci"><i style="background:var(--red-d)">E</i><div><b>Email</b><br>info@ntuctucasa.org</div></div></div>
+<form id="cf"><label>Full name<input required autocomplete="name"></label><label>Email<input type="email" required autocomplete="email"></label><label>Message<textarea rows="4" required></textarea></label><button class="btn btn-p" type="submit" style="width:max-content">Send message</button><div class="ok" id="ok" role="status">Message sent. Thank you, we will be in touch.</div></form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="fg">
+<div><a class="logo" href="#home" style="color:#fff!important">NTUC Tucasa</a><p style="margin-top:1rem">Sharing hope, health and wholeness through the Seventh-day Adventist Church.</p></div>
+<div><h4>Explore</h4><ul><li><a href="#home">Home</a></li><li><a href="#events">Events</a></li><li><a href="#about">About</a></li><li><a href="#news">News</a></li><li><a href="#articles">Articles</a></li><li><a href="#blog">Blog</a></li></ul></div>
+<div><h4>Useful links</h4><ul><li><a href="https://www.adventist.org">Adventist.org</a></li><li><a href="https://ntuctucasa.adventistafrica.org/">Adventist Africa</a></li><li><a href="#contacts">Find a church</a></li><li><a href="#contacts">Give online</a></li><li><a href="#contacts">Prayer requests</a></li></ul></div>
+<div><h4>Stay connected</h4><p>Get news and events in your inbox.</p><form class="news-f" onsubmit="event.preventDefault();this.querySelector('input').value='';this.querySelector('button').textContent='Subscribed'"><input type="email" required placeholder="Your email" aria-label="Email address"><button class="btn btn-r" type="submit">Join</button></form></div>
+</div>
+<div class="bar"><span>© 2026 NTUC Tucasa. All rights reserved.</span><ul><li><a href="#contacts">Privacy</a></li><li><a href="#contacts">Terms</a></li><li><a href="#home">Back to top</a></li></ul></div>
+</div></footer>
+
+<script>
+// nav
+var nav=document.getElementById('nav'),bg=document.getElementById('burger');
+bg.onclick=function(){var o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+nav.addEventListener('click',function(e){if(e.target.tagName==='A')nav.classList.remove('open')});
+var links=[].slice.call(nav.querySelectorAll('a'));
+if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)})}
+// theme
+document.getElementById('theme').onclick=function(){var r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=d?'light':'dark'};
+// contact
+document.getElementById('cf').onsubmit=function(e){e.preventDefault();this.reset();document.getElementById('ok').style.display='block'};
+// slider
+(function(){var s=[].slice.call(document.querySelectorAll('.slide')),d=[].slice.call(document.querySelectorAll('#dots b')),i=0,t;
+function go(n){s[i].classList.remove('on');d[i].classList.remove('on');i=(n+s.length)%s.length;s[i].classList.add('on');d[i].classList.add('on')}
+function run(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){go(i+1)},5500)}
+document.getElementById('next').onclick=function(){go(i+1);run()};document.getElementById('prev').onclick=function(){go(i-1);run()};run()})();
+// globe
+(function(){
+var c=document.getElementById('globe'),x=c.getContext('2d'),P={
+af:[[-17,21],[-10,30],[-6,36],[10,37],[22,33],[32,31],[35,28],[43,12],[51,12],[40,-3],[40,-15],[35,-25],[27,-34],[18,-34],[12,-17],[9,-1],[8,4],[-8,4],[-17,14]],
+eu:[[-10,36],[-9,43],[-2,48],[4,52],[10,55],[20,60],[30,70],[40,66],[40,50],[28,41],[20,40],[12,38],[0,38]],
+as:[[40,66],[30,70],[70,73],[110,77],[140,72],[170,66],[140,50],[130,35],[122,30],[110,20],[105,10],[100,2],[95,18],[80,8],[73,20],[58,25],[50,30],[43,12],[35,28],[32,31],[28,41],[40,50]],
+na:[[-165,66],[-140,70],[-95,72],[-60,60],[-55,48],[-70,42],[-80,25],[-97,20],[-90,15],[-80,8],[-105,20],[-118,32],[-125,48],[-150,60]],
+sa:[[-80,8],[-60,10],[-35,-6],[-40,-22],[-58,-38],[-68,-55],[-75,-45],[-72,-20],[-81,-5]],
+au:[[114,-22],[130,-12],[142,-11],[153,-27],[145,-39],[130,-32],[115,-34]]};
+function inside(p,lo,la){var r=false;for(var i=0,j=p.length-1;i<p.length;j=i++){var a=p[i],b=p[j];if((a[1]>la)!=(b[1]>la)&&lo<(b[0]-a[0])*(la-a[1])/(b[1]-a[1])+a[0])r=!r}return r}
+var pts=[],cols=['#3eade9','#1b7fb5','#7b4a98','#3eade9','#e53a3b'];
+for(var la=-70;la<=78;la+=4){var st=4/Math.max(.3,Math.cos(la*Math.PI/180));for(var lo=-180;lo<180;lo+=st){for(var k in P)if(inside(P[k],lo,la)){pts.push([lo*Math.PI/180,la*Math.PI/180,cols[(Math.abs(Math.round(lo*7+la*13)))%cols.length],k==='af'?1:0]);break}}}
+var rot=0.5,W,H,R,dpr,tilt=.35,tiltT=.35,vel=.004,mx=-999,my=-999,drag=false,lx=0,ly=0,base=matchMedia('(prefers-reduced-motion: reduce)').matches?0:.004,hero=document.getElementById('home');
+c.style.cursor='grab';c.style.touchAction='pan-y';
+function pos(e){var r=c.getBoundingClientRect();mx=(e.clientX-r.left)*(W/r.width);my=(e.clientY-r.top)*(H/r.height)}
+hero.addEventListener('pointermove',pos);
+hero.addEventListener('pointerleave',function(){if(!drag){mx=my=-999}});
+c.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;c.setPointerCapture(e.pointerId);c.style.cursor='grabbing';pos(e)});
+c.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;rot+=dx*.008;vel=dx*.008;tiltT=Math.max(-.5,Math.min(1.1,tiltT+dy*.004))});
+function up(){drag=false;c.style.cursor='grab'}
+c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;R=W*.42}
+size();addEventListener('resize',size);
+function draw(){x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);var cx=W/2,cy=H/2;
+var g=x.createRadialGradient(cx-R*.3,cy-R*.3,R*.1,cx,cy,R);g.addColorStop(0,'rgba(62,173,233,.22)');g.addColorStop(1,'rgba(123,74,152,.14)');
+x.beginPath();x.arc(cx,cy,R,0,7);x.fillStyle=g;x.fill();x.lineWidth=1.5;x.strokeStyle='rgba(123,74,152,.35)';x.stroke();
+x.strokeStyle='rgba(62,173,233,.22)';x.lineWidth=1;
+for(var m=-60;m<=60;m+=30){var y=Math.sin(m*Math.PI/180)*R,rr=Math.cos(m*Math.PI/180)*R;x.beginPath();x.ellipse(cx,cy-y,rr,rr*.12,0,0,7);x.stroke()}
+for(var n=0;n<6;n++){var a=rot+n*Math.PI/6;x.beginPath();x.ellipse(cx,cy,Math.abs(Math.sin(a))*R,R,0,0,7);x.stroke()}
+var cr=Math.cos(tilt),sr=Math.sin(tilt);
+for(var i=0;i<pts.length;i++){var p=pts[i],l=p[0]+rot,la=p[1],X=Math.cos(la)*Math.sin(l),Y=Math.sin(la),Z=Math.cos(la)*Math.cos(l);
+var Y2=Y*cr-Z*sr,Z2=Y*sr+Z*cr;if(Z2<0)continue;
+var sx=cx+X*R,sy=cy-Y2*R,nr=Math.max(0,1-Math.hypot(sx-mx,sy-my)/(R*.5));x.globalAlpha=Math.min(1,.35+.65*Z2+nr*.5);x.fillStyle=nr>.35?'#e53a3b':p[2];x.beginPath();x.arc(sx,sy,(p[3]?2.3:1.8)*(W/460)*(.6+.5*Z2)*(1+nr*1.6),0,7);x.fill()}
+x.globalAlpha=1;
+// orbit ring
+if(mx>-900&&Math.hypot(mx-cx,my-cy)<R){var gg=x.createRadialGradient(mx,my,0,mx,my,R*.5);gg.addColorStop(0,'rgba(229,58,59,.22)');gg.addColorStop(1,'rgba(229,58,59,0)');x.fillStyle=gg;x.beginPath();x.arc(cx,cy,R,0,7);x.fill()}
+x.save();x.translate(cx,cy);x.rotate(-tilt);x.strokeStyle='rgba(229,58,59,.55)';x.setLineDash([2,7]);x.lineWidth=2;x.beginPath();x.ellipse(0,0,R*1.16,R*.34,0,0,7);x.stroke();x.restore();
+var hov=mx>-900,nx=hov?Math.max(-1,Math.min(1,(mx-W/2)/(W/2))):0,ny=hov?Math.max(-1,Math.min(1,(my-H/2)/(H/2))):0;
+if(drag){tilt+=(tiltT-tilt)*.2}else{vel+=(base+nx*.012-vel)*.04;rot+=vel;tilt+=(tiltT+ny*.25-tilt)*.06}
+requestAnimationFrame(draw)}
+draw()})();
+</script>
+</body>
+</html>
